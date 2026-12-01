@@ -23,6 +23,11 @@ name = "hm-msi"
 module = "/nix/outputs/home-manager.msi/home.msi.nix"
 system = "x86_64-linux"
 
+[[home-manager-hosts]]
+name = "hm-tpr"
+module = "/nix/outputs/home-manager.tpr/home.tpr.nix"
+system = "x86_64-linux"
+
 # [[home-manager-hosts]]
 # name = "nick@nixos"
 # module = "/nix/home-manager-hosts/home.default.nix"
