@@ -25,6 +25,7 @@
   };
   programs.bash.profileExtra = ''
     source ~/.extra-profile
+    export DOTS_BRANCH_NAME="hm-tpr"
   '';
 
   nixpkgs.config.allowUnfree = true;
