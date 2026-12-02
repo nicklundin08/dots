@@ -14,6 +14,7 @@
   };
 
   home.packages = with pkgs; [
+    cursor-cli
     (writeShellScriptBin "dots:rebuild" ''
       home-manager switch --flake .#hm-tpr --extra-experimental-features 'nix-command' --extra-experimental-features 'flakes'
     '')
@@ -39,7 +40,7 @@
   home.username = "nicklundin";
   home.homeDirectory = "/home/nicklundin";
 
-  home.stateVersion = "26.05"; # Please read the comment before changing.
+  home.stateVersion = "26.05";
 
   programs.home-manager.enable = true;
 }
