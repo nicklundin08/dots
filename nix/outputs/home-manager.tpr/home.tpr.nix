@@ -28,6 +28,12 @@
     export DOTS_BRANCH_NAME="hm-tpr"
   '';
 
+  programs.git.settings = {
+    user.email = "nick.lundin@review.com";
+    user.name = "Nick Lundin";
+    extraConfig.github.user = "nicklundinreview";
+  };
+
   nixpkgs.config.allowUnfree = true;
 
   home.username = "nicklundin";
