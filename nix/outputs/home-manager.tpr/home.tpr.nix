@@ -14,6 +14,7 @@
   };
 
   home.packages = with pkgs; [
+    keychain
     cursor-cli
     (writeShellScriptBin "dots:rebuild" ''
       home-manager switch --flake .#hm-tpr --extra-experimental-features 'nix-command' --extra-experimental-features 'flakes'
@@ -27,6 +28,13 @@
   programs.bash.profileExtra = ''
     source ~/.extra-profile
     export DOTS_BRANCH_NAME="hm-tpr"
+  '';
+  programs.bash.bashrcExtra = ''
+    if [ -z "$TMUX" ]; then
+        ${pkgs.keychain} -q ~/.ssh/tpr
+        ${pkgs.keychain} -q ~/.ssh/id_ed25519
+    fi
+    . ~/.keychain/$(hostname)-sh 2>/dev/null
   '';
 
   programs.git.settings = {
