@@ -15,6 +15,7 @@
 
   home.packages = with pkgs; [
     keychain
+    awscli2
     cursor-cli
     (writeShellScriptBin "dots:rebuild" ''
       home-manager switch --flake .#hm-tpr --extra-experimental-features 'nix-command' --extra-experimental-features 'flakes'
